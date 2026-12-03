@@ -51,7 +51,7 @@ Do código ao PR verde e, com os gates verdes, a subida (`fechar_onda.py`), sem 
 Correção:
 - Antes de cada `onda-corretor` (must-fix, CI vermelho ou conflito na subida), grave Correção: `python3 .claude/skills/onda-enxuta/scripts/passo.py gravar --issue N --passo Correção`.
 - `MUST-FIX` → `onda-corretor` motivo `revisao` com o comentário inteiro. Uma revisão, uma correção, sem re-revisão: depois do corretor, quem confere é o CI. Corretor com `pendente` é baixa.
-- CI vermelho → `onda-corretor` motivo `ci` com as últimas 60 linhas de `gh run view <id> --log-failed`; a segunda falha da fatia vai com `effort: max`. Depois, `gh pr checks --watch` de novo.
+- CI vermelho → `onda-corretor` motivo `ci` com as últimas 60 linhas de `gh run view <id> --log-failed`. Depois, `gh pr checks --watch` de novo.
 - Cada falha conta uma tentativa; na terceira, baixa.
 
 **Gates verdes** (o CI verde e, no app, `VEREDITO: LIMPO` ou corretor sem `pendente`): grave Verde, `python3 .claude/skills/onda-enxuta/scripts/passo.py gravar --issue N --passo Verde`, e vá ao Passo 9.
