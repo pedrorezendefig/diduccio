@@ -24,7 +24,6 @@ LABELS_DO_REPO = {
     "type:feature", "type:fix", "type:chore", "type:refactor", "type:docs", "type:spec", "type:test",
     "area:portaria", "area:moradores", "area:reservas", "area:administracao",
     "area:supabase", "area:infra", "area:docs", "area:skills", "area:spec",
-    "wayfinder:map", "wayfinder:research", "wayfinder:prototype", "wayfinder:grilling", "wayfinder:task",
 }
 
 

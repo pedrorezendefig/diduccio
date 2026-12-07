@@ -80,14 +80,6 @@ gh issue view 42                  # relê a spec e os critérios de aceite
 /tdd                              # continua do teste onde parou
 ```
 
-### Cenário D: um bug que não sei resolver
-
-```
-/diagnose
-```
-
-Reproduz, minimiza, levanta hipótese, instrumenta, corrige e deixa um teste de regressão.
-
 ## O caminho de uma issue
 
 ```
@@ -146,7 +138,6 @@ fechar_onda.py     merge pela API (squash). Sem deploy ainda: sem versão, build
 | `/ship` | PR, gates e, com o PR verde, a subida |
 | `/onda-enxuta` | Várias fatias em ondas, sem parar |
 | `/deploy status` | Diz se há deploy (hoje: ainda não) |
-| `/diagnose` | Bug difícil |
 | `/passagem` | Passa o contexto desta sessão para outra |
 
 ## Quando algo dá errado

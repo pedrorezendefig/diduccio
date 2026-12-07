@@ -74,18 +74,6 @@ Onde a mudança incide. A pasta do app é `app/`.
 | `area:skills` | `.claude/skills/` |
 | `area:spec` | `docs/spec/` |
 
-## Wayfinding
-
-Usadas só pela skill `/wayfinder`, antes de existir PRD. Ticket wayfinder nunca recebe `ready-for-agent`. Protocolo em `docs/agents/issue-tracker.md`.
-
-| Label | Significado |
-| --- | --- |
-| `wayfinder:map` | O mapa: planejamento em várias sessões |
-| `wayfinder:research` | Ticket de pesquisa, roda sem humano |
-| `wayfinder:prototype` | Ticket de protótipo, com humano |
-| `wayfinder:grilling` | Ticket de entrevista, com humano |
-| `wayfinder:task` | Tarefa que destrava uma decisão |
-
 ## Labels de fábrica do GitHub
 
 Vieram com o repo. Ficam, mas o fluxo não as usa: estado é triage, natureza é `type:*`.
