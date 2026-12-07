@@ -10,7 +10,7 @@ Responde "qual skill eu uso agora?" apontando a skill certa e o porquê. Não ex
 
 ## Qual porta? (antes de tudo)
 
-Nem todo trabalho é PRD. Classifique primeiro; o `/grill-with-docs` faz isso no fechamento e o `/express` já nasce na porta C.
+Nem todo trabalho é PRD. Classifique primeiro; o `/grill-with-docs` faz isso no fechamento.
 
 | Porta | Quando | Caminho | Por que esse peso |
 |---|---|---|---|
@@ -22,7 +22,7 @@ Teste rápido entre B e C: **alguém precisa conferir que fez o que foi pedido?*
 
 ## Fluxo principal (planejar → desenvolver → entregar)
 
-1. **Planejar**: `/grill-with-docs` desafia o plano contra o domínio (uma pergunta por vez, recomendação destacada em cada decisão; atualiza `CONTEXT.md`/ADR via `domain-modeling`). Modo lote (`--lote`, "responde tudo"): todas as lacunas já decididas de uma vez, fecha com "ok" ou "N: correção". Dúvida factual de serviço externo no meio do grilling → `/research` em background.
+1. **Planejar**: `/grill-with-docs` desafia o plano contra o domínio (uma pergunta por vez, recomendação destacada em cada decisão; atualiza `CONTEXT.md`/ADR via `domain-modeling`). Modo lote (`--lote`, "responde tudo"): todas as lacunas já decididas de uma vez, fecha com "ok" ou "N: correção".
 2. **Especificar**: `/to-prd` vira PRD (1 issue `ready-for-agent`, aberta pelo bloco "Para os sócios") → `/to-issues` quebra em fatias verticais com label `fatia:P/M/G`.
 3. **Desenvolver**: `/pegar-issue <N>` (claim atômico + branch; sem argumento, lista a fila) → `/tdd` (red → green → refactor).
 4. **Entregar**: `/ship` leva até o **PR verde** (ferramenta, nada em `app/`: só o CI; app: `diduccio-revisor` uma vez, com a lente de segurança se o `sensivel.py` acusar e spec × diff se houver issue, mais o CI; must-fix ou CI vermelho chamam o `diduccio-corretor`) e roda a subida sozinho, sem parada até produção, exceto migration. **Subida única** (ADR 0068): `python3 .claude/skills/onda-enxuta/scripts/fechar_onda.py --prs <N>` mergeia PR a PR pela API (squash), define a versão pelo tipo dos commits sem commit (tag), e, quando houver plataforma de deploy em `docs/spec/deploy/project.json`, um build, health e registro; nenhum push. Enquanto o `project.json` não tiver plataforma, a subida termina no merge. Serve a um PR avulso ou ao lote de uma onda; quem roda é o `/ship` do autor do PR ou o fechamento da onda. Conflito na subida chama o `diduccio-corretor` com a `/resolver-conflitos` e conta tentativa; a terceira falha vai para `ready-for-human`. `/deploy status` diz o estado de produção; sem plataforma, diz que não há deploy ainda.
@@ -36,12 +36,10 @@ Teste rápido entre B e C: **alguém precisa conferir que fez o que foi pedido?*
 
 ## On-ramps (como o trabalho entra)
 
-- Ideia pequena, "dá pra fazer X?", print com uma vontade → `/express`: uma rodada só, olha o código, propõe a ponte mínima, e com o "siga" implementa e verifica. É a entrada da porta C; se a conversa pedir 5 decisões encadeadas, ele mesmo manda para o `/grill-with-docs`.
+- Ideia pequena, "dá pra fazer X?", print com uma vontade → `/grill-with-docs --lote`: todas as lacunas de uma vez, já decididas, com um "ok" no fim.
 
 - `/triage`: criar/triar issues pelos papéis canônicos de label (`docs/agents/triage-labels.md`).
-- Bug difícil ou regressão de performance → `/diagnose`.
-- Esforço grande demais para caber num grilling de uma sessão (névoa multi-sessão) → `/wayfinder`: mapa de tickets de decisão no GitHub (label `wayfinder:map`), um ticket por sessão, até a rota clarear; o handoff no fim é `/to-prd` + `/to-issues`. A porta da frente do planejamento continua sendo `/grill-with-docs` (ADRs 0027 e 0049).
-- Melhorar arquitetura → `/improve-codebase-architecture` (relatório HTML); sanity-check de design → `/prototype`. Vocabulário de módulos em `codebase-design`; glossário e ADRs em `domain-modeling`.
+- Melhorar arquitetura → `/improve-codebase-architecture` (relatório HTML); sanity-check de design → `/prototype`. Glossário e ADRs em `domain-modeling`.
 
 ## Pós-entrega
 
